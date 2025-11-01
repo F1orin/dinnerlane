@@ -7,3 +7,28 @@
 #   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
 #     MovieGenre.find_or_create_by!(name: genre_name)
 #   end
+require "json"
+
+# Path to your JSON file
+path = Rails.root.join("db", "seed_data", "recipes-100.json")
+
+# Parse the JSON file
+recipes = JSON.parse(File.read(path))
+
+ActiveRecord::Base.transaction do
+  recipes.each_with_index do |r, idx|
+    recipe = Recipe.create!(
+      title: r["title"],
+      ingredients: (r["ingredients"] || []).join(", ")
+    )
+
+    puts "Parsing recipe #{idx + 1}: #{r["title"]}"
+    (r["ingredients"] || []).each do |ing|
+      normalized_ing = IngredientNormalizer.normalize(ing)
+      ingredient = Ingredient.find_or_create_by!(name: normalized_ing)
+      RecipeIngredient.find_or_create_by!(recipe:, ingredient:)
+    end
+  end
+end
+
+puts "Seeded #{recipes.size} recipes"
