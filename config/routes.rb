@@ -10,12 +10,14 @@ Rails.application.routes.draw do
   # get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
 
   # Defines the root path route ("/")
-  root "ingredients#index"
+  root "recipes#index"
 
-  resources :ingredients, only: :index do
-    get :autocomplete, on: :collection
+  resources :ingredients, only: :index
+
+  resources :recipes, only: :index do
+    collection do
+      get :ingredient_autocomplete
+      delete :selected_ingredient, action: :remove_selected_ingredient
+    end
   end
-  delete "/ingredients/selection", to: "ingredients#remove", as: :remove_selected_ingredient
-
-  resources :recipes, only: :index
 end

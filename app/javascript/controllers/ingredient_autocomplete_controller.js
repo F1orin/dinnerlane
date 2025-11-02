@@ -18,7 +18,7 @@ export default class extends Controller {
     this.abortController?.abort()
     this.abortController = new AbortController()
 
-    fetch(`/ingredients/autocomplete?q=${encodeURIComponent(query)}`, {
+    fetch(`/recipes/ingredient_autocomplete?q=${encodeURIComponent(query)}`, {
       headers: { "Accept": "application/json" },
       signal: this.abortController.signal
     })
