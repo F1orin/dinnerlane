@@ -1,10 +1,18 @@
 <% show_match_count = local_assigns.fetch(:show_match_count, false) %>
 <li>
-  <strong><%= recipe.title %></strong>
-  <% if show_match_count && recipe.respond_to?(:match_count) %>
-    <small>(matches: <%= recipe.match_count %>)</small>
-  <% end %>
+  <h4>
+    <%= recipe.title %>
+    <% if show_match_count && recipe.respond_to?(:match_count) %>
+      <small>(matches: <%= recipe.match_count %>)</small>
+    <% end %>
+  </h4>
+  
   <% if recipe.ingredients_str.present? %>
-    <div><%= recipe.ingredients_str %></div>
+    <strong>Ingredients:</strong>
+    <ul>
+      <% recipe.ingredients_str.split(";").map(&:strip).each do |ingredient| %>
+        <li><%= ingredient %></li>
+      <% end %>
+    </ul>
   <% end %>
 </li>

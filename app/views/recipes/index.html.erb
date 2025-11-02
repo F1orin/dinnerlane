@@ -48,10 +48,14 @@
   <ul>
     <%= render partial: "recipe", collection: @full_recipes %>
   </ul>
+<% elsif @random_recipes.blank? %>
+  <p><em>No recipes contain all selected ingredients, but you can check
+     below recipes that contain some of the selected ingredients.
+    Mind the number of matches in brackets.</em></p>
 <% end %>
 
 <% if @partial_recipes.present? %>
-  <h4>Recipes containing some of selected ingredients</h4>
+  <%# <h4>Recipes containing some of the selected ingredients</h4> %>
   <ul>
     <%= render partial: "recipe",
               collection: @partial_recipes,

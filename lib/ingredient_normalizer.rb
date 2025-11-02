@@ -15,17 +15,14 @@ class IngredientNormalizer
     \b(?:#{WORDS_UNION.source})\b  |   # any word from the lists
     \([^)]*+\)                     |   # parentheticals (possessive)
     ,[^,]*+\z                         # after the last comma, strict EoS
-  /xui.freeze
-  # flags: x=extended (comments), u=unicode, i=case-insensitive
+  /xu.freeze
 
   def self.normalize(raw_ingredient_str)
-    s = raw_ingredient_str.to_s.strip
+    s = raw_ingredient_str.to_s.strip.downcase
     return "" if s.empty?
 
-    # Single pass remove/replace with a space
     s.gsub!(COMBINED_RE, " ")
 
-    # Collapse whitespace once and trim
     s.gsub!(SPACE_RE, " ")
     s.strip!
     s
