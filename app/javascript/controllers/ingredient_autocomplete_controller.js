@@ -5,6 +5,7 @@ export default class extends Controller {
 
   connect() {
     this.abortController = null
+    this.inputTarget.focus()
   }
 
   search() {
