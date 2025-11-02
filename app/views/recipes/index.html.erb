@@ -46,15 +46,16 @@
 <% end %>
 
 <% if @random_recipes.present? %>
-    <h4>Random recipes</h4>
-    <ul>
-        <% @random_recipes.each do |recipe| %>
-        <li>
-            <strong><%= recipe.title %></strong>
-            <% if recipe.ingredients_str.present? %>
-                <div><%= recipe.ingredients_str %></div>
-            <% end %>
-        </li>
-        <% end %>
-    </ul>
-    <% end %>
+  <h4>Random recipes</h4>
+  <%== pagy_nav(@pagy) %>
+  <ul>
+      <% @random_recipes.each do |recipe| %>
+      <li>
+          <strong><%= recipe.title %></strong>
+          <% if recipe.ingredients_str.present? %>
+              <div><%= recipe.ingredients_str %></div>
+          <% end %>
+      </li>
+      <% end %>
+  </ul>
+<% end %>

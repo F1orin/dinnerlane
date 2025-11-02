@@ -4,12 +4,13 @@ class RecipesController < ApplicationController
     ingredient_ids = Ingredient.where(name: @selected_ingredients).pluck(:id)
 
     if ingredient_ids.empty?
-      @random_recipes = load_random_recipes(5)
+      base_scope = Recipe.includes(:ingredients).order(Arel.sql("RANDOM()"))
+      @pagy, @random_recipes = pagy(base_scope, limit: 5)
       return
     end
 
     # Recipes that contain all selected ingredients
-    full = Recipe.joins(:recipe_ingredients)
+    full_match = Recipe.joins(:recipe_ingredients)
                       .where(recipe_ingredients: { ingredient_id: ingredient_ids })
                       .group("recipes.id")
                       .having("COUNT(DISTINCT recipe_ingredients.ingredient_id) = ?", ingredient_ids.size)
@@ -19,7 +20,7 @@ class RecipesController < ApplicationController
 
     # Recipes that contain some (but not all) selected ingredients,
     # ordered by how many selected ingredients they contain (descending).
-    partial = Recipe.joins(:recipe_ingredients)
+    partial_match = Recipe.joins(:recipe_ingredients)
                     .where(recipe_ingredients: { ingredient_id: ingredient_ids })
                     .group("recipes.id")
                     .having("COUNT(DISTINCT recipe_ingredients.ingredient_id) < ?", ingredient_ids.size)
@@ -29,8 +30,8 @@ class RecipesController < ApplicationController
                     .limit(5)
                     .to_a
 
-    @full_recipes = full
-    @partial_recipes = partial
+    @full_recipes = full_match
+    @partial_recipes = partial_match
 
     load_random_recipes(3) if @full_recipes.blank? && @partial_recipes.blank?
   end
