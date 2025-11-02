@@ -12,7 +12,9 @@ Rails.application.routes.draw do
   # Defines the root path route ("/")
   root "ingredients#index"
 
-  resources :ingredients, only: :index
+  resources :ingredients, only: :index do
+    get :autocomplete, on: :collection
+  end
   delete "/ingredients/selection", to: "ingredients#remove", as: :remove_selected_ingredient
 
   resources :recipes, only: :index

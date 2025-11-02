@@ -3,7 +3,6 @@ class IngredientsController < ApplicationController
 
   def index
     @ingredients = Ingredient.all
-    @ingredient_names = @ingredients.pluck(:name)
     @selected_ingredients = read_selected_ingredients
 
     @query = params[:q].to_s.strip
@@ -31,6 +30,13 @@ class IngredientsController < ApplicationController
 
     write_selected_ingredients(selected)
     redirect_to ingredients_path
+  end
+
+  def autocomplete
+    query = params[:q].to_s.strip
+    return head :ok if query.blank?
+
+    render json: Ingredient.autocomplete_names(query).pluck(:name)
   end
 
   private
