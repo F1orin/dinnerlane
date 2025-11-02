@@ -1,0 +1,10 @@
+<% show_match_count = local_assigns.fetch(:show_match_count, false) %>
+<li>
+  <strong><%= recipe.title %></strong>
+  <% if show_match_count && recipe.respond_to?(:match_count) %>
+    <small>(matches: <%= recipe.match_count %>)</small>
+  <% end %>
+  <% if recipe.ingredients_str.present? %>
+    <div><%= recipe.ingredients_str %></div>
+  <% end %>
+</li>

@@ -46,31 +46,16 @@
     <%== pagy_nav(@full_pagy) %>
   <% end %>
   <ul>
-    <% @full_recipes.each do |recipe| %>
-      <li>
-        <strong><%= recipe.title %></strong>
-        <% if recipe.ingredients_str.present? %>
-          <div><%= recipe.ingredients_str %></div>
-        <% end %>
-      </li>
-    <% end %>
+    <%= render partial: "recipe", collection: @full_recipes %>
   </ul>
 <% end %>
 
 <% if @partial_recipes.present? %>
   <h4>Recipes containing some of selected ingredients</h4>
   <ul>
-    <% @partial_recipes.each do |recipe| %>
-      <li>
-        <strong><%= recipe.title %></strong>
-        <% if recipe.respond_to?(:match_count) %>
-          <small>(matches: <%= recipe.match_count %>)</small>
-        <% end %>
-        <% if recipe.ingredients_str.present? %>
-          <div><%= recipe.ingredients_str %></div>
-        <% end %>
-      </li>
-    <% end %>
+    <%= render partial: "recipe",
+              collection: @partial_recipes,
+              locals: { show_match_count: true } %>
   </ul>
 <% end %>
 
@@ -80,13 +65,6 @@
   <p>Refresh the page to see other random recipes. Or scroll through the pages.</p>
   <%== pagy_nav(@random_pagy) %>
   <ul>
-      <% @random_recipes.each do |recipe| %>
-      <li>
-          <strong><%= recipe.title %></strong>
-          <% if recipe.ingredients_str.present? %>
-              <div><%= recipe.ingredients_str %></div>
-          <% end %>
-      </li>
-      <% end %>
+    <%= render partial: "recipe", collection: @random_recipes %>
   </ul>
 <% end %>
