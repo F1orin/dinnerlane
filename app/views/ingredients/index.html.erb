@@ -1,0 +1,42 @@
+<h1>Ingredients</h1>
+
+
+<h3>Choose ingredients</h3>
+<%= form_with url: ingredients_path, method: :get, local: true do |form| %>
+  <%= form.label :q, "Select ingredient:" %>
+  <%= form.text_field :q, list: "ingredient-options", autocomplete: "off" %>
+  <%= form.submit "Select" %>
+<% end %>
+
+<datalist id="ingredient-options">
+  <% @ingredient_names.each do |name| %>
+    <option value="<%= name %>"></option>
+  <% end %>
+</datalist>
+
+<% if flash[:notice].present? %>
+  <div class="notice"><%= flash[:notice] %></div>
+<% end %>
+
+<% if @selected_ingredients.present? %>
+  <h3>Selected ingredients</h3>
+
+  <ul>
+    <% @selected_ingredients.each do |name| %>
+      <li>
+        <%= name %>
+        <%= link_to "Remove", remove_selected_ingredient_path(name: name), data: { turbo_method: :delete } %>
+      </li>
+    <% end %>
+  </ul>
+  
+  <%= link_to "View recipes", recipes_path, class: "button" %>
+<% end %>
+
+<h3>Available ingredients</h3>
+
+<ol>
+  <% @ingredients.each do |ingredient| %>
+    <li><%= ingredient.name %></li>
+  <% end %>
+</ol>

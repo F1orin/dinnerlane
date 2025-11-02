@@ -24,6 +24,13 @@
   </head>
 
   <body>
-    <%= yield %>
+    <nav>
+      <%= link_to "Ingredients", ingredients_path %>
+      <%= link_to "Recipes", recipes_path %>
+    </nav>
   </body>
+
+  <main>
+    <%= yield %>
+  </main>
 </html>

@@ -1,0 +1,60 @@
+<h1>Recipes</h1>
+
+<% if @selected_ingredients.present? %>
+  <h3>Selected Ingredients</h3>
+  <ul>
+    <% @selected_ingredients.each do |ingredient| %>
+      <li><%= ingredient %></li>
+    <% end %>
+  </ul>
+  <%= link_to "Change", ingredients_path %>
+<% else %>
+  <%= link_to "Select ingredients", ingredients_path %>
+<% end %>
+
+<h3>Possible recipes</h3>
+
+<% if @full_recipes.present? %>
+  <h4>Recipes containing all selected ingredients</h4>
+  <ul>
+    <% @full_recipes.each do |recipe| %>
+      <li>
+        <strong><%= recipe.title %></strong>
+        <% if recipe.ingredients_str.present? %>
+          <div><%= recipe.ingredients_str %></div>
+        <% end %>
+      </li>
+    <% end %>
+  </ul>
+<% end %>
+
+<% if @partial_recipes.present? %>
+  <h4>Recipes containing some selected ingredients</h4>
+  <ul>
+    <% @partial_recipes.each do |recipe| %>
+      <li>
+        <strong><%= recipe.title %></strong>
+        <% if recipe.respond_to?(:match_count) %>
+          <small>(matches: <%= recipe.match_count %>)</small>
+        <% end %>
+        <% if recipe.ingredients_str.present? %>
+          <div><%= recipe.ingredients_str %></div>
+        <% end %>
+      </li>
+    <% end %>
+  </ul>
+<% end %>
+
+<% if @random_recipes.present? %>
+    <h4>Random recipes</h4>
+    <ul>
+        <% @random_recipes.each do |recipe| %>
+        <li>
+            <strong><%= recipe.title %></strong>
+            <% if recipe.ingredients_str.present? %>
+                <div><%= recipe.ingredients_str %></div>
+            <% end %>
+        </li>
+        <% end %>
+    </ul>
+    <% end %>

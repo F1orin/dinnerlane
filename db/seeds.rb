@@ -10,7 +10,7 @@
 require "json"
 
 # Path to your JSON file
-path = Rails.root.join("db", "seed_data", "recipes-100.json")
+path = Rails.root.join("db", "seed_data", "recipes-en.json")
 
 # Parse the JSON file
 recipes = JSON.parse(File.read(path))
@@ -19,7 +19,7 @@ ActiveRecord::Base.transaction do
   recipes.each_with_index do |r, idx|
     recipe = Recipe.create!(
       title: r["title"],
-      ingredients: (r["ingredients"] || []).join(", ")
+      ingredients_str: (r["ingredients"] || []).join(", ")
     )
 
     puts "Parsing recipe #{idx + 1}: #{r["title"]}"
