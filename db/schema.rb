@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2025_11_01_204737) do
+ActiveRecord::Schema[8.1].define(version: 2025_11_02_165830) do
   create_table "ingredients", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.string "name"
@@ -28,8 +28,12 @@ ActiveRecord::Schema[8.1].define(version: 2025_11_01_204737) do
   end
 
   create_table "recipes", force: :cascade do |t|
+    t.string "category"
+    t.integer "cook_time"
     t.datetime "created_at", null: false
     t.string "ingredients_str"
+    t.integer "prep_time"
+    t.decimal "ratings", precision: 3, scale: 2
     t.string "title"
     t.datetime "updated_at", null: false
   end

@@ -6,7 +6,11 @@
       <small>(matches: <%= recipe.match_count %>)</small>
     <% end %>
   </h4>
-  
+
+  <p>Rating: <%= recipe.ratings %></p>
+  <p>Category: <%= recipe.category %></p>
+  <p>Prep Time: <%= recipe.prep_time %> mins | Cook Time: <%= recipe.cook_time %> mins</p>
+
   <% if recipe.ingredients_str.present? %>
     <strong>Ingredients:</strong>
     <ul>

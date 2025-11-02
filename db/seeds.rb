@@ -19,7 +19,11 @@ ActiveRecord::Base.transaction do
   recipes.each_with_index do |r, idx|
     recipe = Recipe.create!(
       title: r["title"],
-      ingredients_str: (r["ingredients"] || []).join("; ")
+      ingredients_str: (r["ingredients"] || []).join("; "),
+      cook_time: r["cook_time"],
+      prep_time: r["prep_time"],
+      ratings: r["ratings"],
+      category: r["category"]
     )
 
     puts "Parsing recipe #{idx + 1}: #{r["title"]}"
