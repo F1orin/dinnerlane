@@ -1,74 +1,112 @@
-<h1>Recipes</h1>
+<div class="container mt-4">
+  <!-- Ingredients Section -->
+  <section class="mb-5">
+    <div class="card">
+      <div class="card-body">
+        <p class="card-text">Pick the ingredients you already have at home to see 
+          the most relevant recipes you can cook right away.</p>
+        <%= form_with url: recipes_path,
+                      method: :get,
+                      local: true,
+                      data: { controller: "ingredient-autocomplete" } do |form| %>
+          <div class="row g-3 align-items-end">
+            <div class="col-auto">
+              <%= form.text_field :q,
+                    list: "ingredient-options",
+                    autocomplete: "off",
+                    class: "form-control",
+                    placeholder: "Select ingredients...",
+                    data: {
+                      action: "input->ingredient-autocomplete#search",
+                      "ingredient-autocomplete-target": "input"
+                    } %>
+              <datalist id="ingredient-options" data-ingredient-autocomplete-target="list"></datalist>
+            </div>
+            <div class="col-auto">
+              <%= form.submit "Select", class: "btn btn-primary" %>
+            </div>
+          </div>
+        <% end %>
 
-<h3>Ingredients</h3>
-<p>Pick the ingredients you already have at home to see 
-  the most relevant recipes you can cook right away.</p>
-<%= form_with url: recipes_path,
-              method: :get,
-              local: true,
-              data: { controller: "ingredient-autocomplete" } do |form| %>
-  <%= form.label :q, "Select ingredient:" %>
-  <%= form.text_field :q,
-        list: "ingredient-options",
-        autocomplete: "off",
-        data: {
-          action: "input->ingredient-autocomplete#search",
-          "ingredient-autocomplete-target": "input"
-        } %>
-  <datalist id="ingredient-options" data-ingredient-autocomplete-target="list"></datalist>
-  <%= form.submit "Select" %>
-<% end %>
+        <% if flash[:notice].present? %>
+          <div class="alert alert-warning mt-3" role="alert"><%= flash[:notice] %></div>
+        <% end %>
 
-<% if flash[:notice].present? %>
-  <div class="notice"><%= flash[:notice] %></div>
-<% end %>
+        <% if @selected_ingredients.present? %>
+          <div class="mt-4">
+            <div class="d-flex flex-wrap gap-2">
+              <% @selected_ingredients.each do |name| %>
+                <span class="badge rounded-pill bg-light border text-dark d-inline-flex align-items-center">
+                  <span class="me-2"><%= name %></span>
+                  <%= link_to "×",
+                              selected_ingredient_recipes_path(name: name),
+                              data: { turbo_method: :delete },
+                              class: "text-danger text-decoration-none fw-bold",
+                              title: "Remove #{name}",
+                              aria: { label: "Remove #{name}" } %>
+                </span>
+              <% end %>
+            </div>
+          </div>
+        <% else %>
+            <div class="mt-4">
+              <p class="text-muted mb-0"><em>No ingredients selected</em></p>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </section>
 
-<% if @selected_ingredients.present? %>
-  <h3>Selected ingredients</h3>
-  <ul>
-    <% @selected_ingredients.each do |name| %>
-      <li>
-        <%= name %>
-        <%= link_to "Remove",
-                    selected_ingredient_recipes_path(name: name),
-                    data: { turbo_method: :delete } %>
-      </li>
+  <!-- Recipes Section -->
+  <section>
+    <% if @full_recipes.present? %>
+      <h4>Recipes with all selected ingredients</h4>
+      
+      <div class="d-flex mt-4">
+        <%== pagy_bootstrap_nav(@full_pagy) if @full_pagy.pages > 1 %>
+      </div>
+      
+      <div class="row row-cols-1 row-cols-md-4 g-4 mb-4">
+        <% @full_recipes.each do |recipe| %>
+          <div class="col">
+            <%= render partial: "recipe", locals: { recipe: recipe, show_match_count: false } %>
+          </div>
+        <% end %>
+      </div>
+
+    <% elsif @random_recipes.blank? %>
+      <p><em>No recipes contain all the selected ingredients</em></p>
     <% end %>
-  </ul>
-<% else %>
-  <p><em>No ingredients selected</em></p>
-<% end %>
 
-<h3>Possible recipes</h3>
-<% if @full_recipes.present? %>
-  <h4>Recipes containing all selected ingredients</h4>
-  <% if @full_pagy.pages > 1 %>
-    <%== pagy_nav(@full_pagy) %>
-  <% end %>
-  <ul>
-    <%= render partial: "recipe", collection: @full_recipes %>
-  </ul>
-<% elsif @random_recipes.blank? %>
-  <p><em>No recipes contain all selected ingredients, but you can check
-     below recipes that contain some of the selected ingredients.
-    Mind the number of matches in brackets.</em></p>
-<% end %>
+    <% if @partial_recipes.present? %>
+      <div class="mt-5">
+        <h4>Recipes with some of the selected ingredients</h4>
+      </div>
+      <div class="row row-cols-1 row-cols-md-4 g-4 my-2">
+        <% @partial_recipes.each do |recipe| %>
+          <div class="col">
+            <%= render partial: "recipe", locals: { recipe: recipe, show_match_count: true } %>
+          </div>
+        <% end %>
+      </div>
+    <% end %>
 
-<% if @partial_recipes.present? %>
-  <%# <h4>Recipes containing some of the selected ingredients</h4> %>
-  <ul>
-    <%= render partial: "recipe",
-              collection: @partial_recipes,
-              locals: { show_match_count: true } %>
-  </ul>
-<% end %>
+    <% if @random_recipes.present? %>
+      <h4>Recipes for inspiration</h4>
+      <p>Not sure what to cook? Here are some random recipes.</p>
+      <p>Refresh the page to see other random recipes. Or scroll through the pages.</p>
 
-<% if @random_recipes.present? %>
-  <h4>Recipes for inspiration</h4>
-  <p>Not sure what to cook? Here are some random recipes.</p>
-  <p>Refresh the page to see other random recipes. Or scroll through the pages.</p>
-  <%== pagy_nav(@random_pagy) %>
-  <ul>
-    <%= render partial: "recipe", collection: @random_recipes %>
-  </ul>
-<% end %>
+      <% if (nav = pagy_bootstrap_nav(@random_pagy)) %>
+        <div class="d-flex mt-3"><%== nav %></div>
+      <% end %>
+
+      <div class="row row-cols-1 row-cols-md-4 g-4 mb-4">
+        <% @random_recipes.each do |recipe| %>
+          <div class="col">
+            <%= render partial: "recipe", locals: { recipe: recipe, show_match_count: false } %>
+          </div>
+        <% end %>
+      </div>
+    <% end %>
+  </section>
+</div>

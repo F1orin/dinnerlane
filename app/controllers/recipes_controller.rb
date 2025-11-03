@@ -18,7 +18,7 @@ class RecipesController < ApplicationController
     ingredient_ids = Ingredient.where(name: @selected_ingredients).pluck(:id)
 
     if ingredient_ids.empty?
-      load_random_recipes(5)
+      load_random_recipes(8)
       @full_recipes = []
       @partial_recipes = []
       return
@@ -30,7 +30,7 @@ class RecipesController < ApplicationController
                       .group("recipes.id")
                       .having("COUNT(DISTINCT recipe_ingredients.ingredient_id) = ?", ingredient_ids.size)
                       .includes(:ingredients)
-    @full_pagy, @full_recipes = pagy(full_recipes, limit: 5)
+    @full_pagy, @full_recipes = pagy(full_recipes, limit: 8)
 
     # Recipes that contain some (but not all) selected ingredients,
     # ordered by how many selected ingredients they contain (descending).
@@ -41,10 +41,10 @@ class RecipesController < ApplicationController
                     .select("recipes.*, COUNT(DISTINCT recipe_ingredients.ingredient_id) AS match_count")
                     .order("match_count DESC")
                     .includes(:ingredients)
-                    .limit(5)
+                    .limit(8)
                     .to_a
 
-    load_random_recipes(10) if @full_recipes.blank? && @partial_recipes.blank?
+    load_random_recipes(8) if @full_recipes.blank? && @partial_recipes.blank?
   end
 
   def remove_selected_ingredient
@@ -52,9 +52,7 @@ class RecipesController < ApplicationController
     selected = read_selected_ingredients
 
     if name.present? && selected.delete(name)
-      flash[:notice] = "#{name} removed"
-    else
-      flash[:notice] = "Ingredient was not selected"
+      logger.info "Removed selected ingredient: #{name}"
     end
 
     write_selected_ingredients(selected)
@@ -78,7 +76,7 @@ class RecipesController < ApplicationController
     session[SELECTED_SESSION_KEY] = list
   end
 
-  def load_random_recipes(limit = 5)
+  def load_random_recipes(limit = 8)
       base_scope = Recipe.includes(:ingredients).order(Arel.sql("RANDOM()"))
       @random_pagy, @random_recipes = pagy(base_scope, limit: limit)
   end

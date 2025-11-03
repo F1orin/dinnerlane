@@ -1,22 +1,76 @@
 <% show_match_count = local_assigns.fetch(:show_match_count, false) %>
-<li>
-  <h4>
-    <%= recipe.title %>
-    <% if show_match_count && recipe.respond_to?(:match_count) %>
-      <small>(matches: <%= recipe.match_count %>)</small>
-    <% end %>
-  </h4>
+<% ingredients = recipe.ingredients_str.to_s.split(";").map(&:strip).reject(&:blank?) %>
 
-  <p>Rating: <%= recipe.ratings %></p>
-  <p>Category: <%= recipe.category %></p>
-  <p>Prep Time: <%= recipe.prep_time %> mins | Cook Time: <%= recipe.cook_time %> mins</p>
-
-  <% if recipe.ingredients_str.present? %>
-    <strong>Ingredients:</strong>
-    <ul>
-      <% recipe.ingredients_str.split(";").map(&:strip).each do |ingredient| %>
-        <li><%= ingredient %></li>
+<div class="card h-100 d-flex flex-column">
+  <div class="card-body d-flex flex-column">
+    <div class="d-flex align-items-start justify-content-between mb-2">
+      <h5 class="card-title mb-0"><%= recipe.title %></h5>
+      <% if show_match_count && recipe.respond_to?(:match_count) %>
+        <span class="badge text-bg-secondary ms-2">matches: <%= recipe.match_count %></span>
       <% end %>
+    </div>
+
+    <ul class="list-unstyled small text-muted mb-3">
+      <li>Rating: <%= recipe.ratings %></li>
+      <li>Category: <%= recipe.category %></li>
+      <li>Prep: <%= recipe.prep_time %> mins | Cook: <%= recipe.cook_time %> mins</li>
     </ul>
-  <% end %>
-</li>
+  </div>
+
+  <div class="card-footer bg-transparent border-top-0 pt-0">
+    <a href="#" class="btn btn-sm btn-outline-primary w-100" data-bs-toggle="modal" data-bs-target="#recipeModal<%= recipe.id %>">
+      See recipe
+    </a>
+  </div>
+</div>
+
+<!-- Recipe Modal -->
+<div class="modal fade" id="recipeModal<%= recipe.id %>" tabindex="-1" aria-labelledby="recipeModalLabel<%= recipe.id %>" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="recipeModalLabel<%= recipe.id %>"><%= recipe.title %></h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="mb-3">
+          <% if show_match_count && recipe.respond_to?(:match_count) %>
+            <span class="badge text-bg-secondary ms-1">matches: <%= recipe.match_count %></span>
+          <% end %>
+        </div>
+
+        <div class="row mb-3">
+          <div class="col-6">
+            <strong>Rating:</strong> <%= recipe.ratings %>
+          </div>
+          <div class="col-6">
+            <strong>Category:</strong> <%= recipe.category %>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <div class="col-6">
+            <strong>Prep Time:</strong> <%= recipe.prep_time %> mins
+          </div>
+          <div class="col-6">
+            <strong>Cook Time:</strong> <%= recipe.cook_time %> mins
+          </div>
+        </div>
+
+        <% if ingredients.any? %>
+          <div class="mb-3">
+            <h6 class="fw-bold">Ingredients</h6>
+            <ul class="mb-0">
+              <% ingredients.each do |ingredient| %>
+                <li><%= ingredient %></li>
+              <% end %>
+            </ul>
+          </div>
+        <% end %>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
