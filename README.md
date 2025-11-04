@@ -41,7 +41,7 @@ See the challenge description [here](Task.md).
 - Created a rough plan outlining the desired result, features, and technologies to use.  
 - Completed the Ruby on Rails tutorial (store app).  
 - Worked on ingredient import functionality.  
-- Developed ingredient normalisation logic.  
+- Developed ingredient normalisation logic using Test-Driven Development (TDD).
 - Created separate pages for ingredient selection and recipe display.  
 - Initially worked on a smaller dataset, then decided to load full data and optimised the normaliser to improve performance.  
 - Added pagination.  
@@ -50,6 +50,7 @@ See the challenge description [here](Task.md).
 - Added more fields (initially opted for a simple version without ratings, cooking time, etc.).  
 - Integrated Bootstrap for an improved interface.  
 - Deployed to DigitalOcean.  
+- Developed a test suite to validate key features.
 - Wrote README (notes taken throughout development).  
 - Conducted final testing before submission.
 
