@@ -28,7 +28,7 @@ class IngredientNormalizerTest < ActiveSupport::TestCase
     assert_equal "sugar", IngredientNormalizer.normalize("sugar, or more as needed")
   end
   test "removes info after only last comma" do
-    assert_equal "salt, pepper", IngredientNormalizer.normalize("salt, pepper, something else")
+    assert_equal "salt", IngredientNormalizer.normalize("salt, pepper, something else")
   end
 
   # Brackets cleanup
@@ -47,6 +47,27 @@ class IngredientNormalizerTest < ActiveSupport::TestCase
     assert_equal "biscuit dough", IngredientNormalizer.normalize("3 (12 ounce) packages refrigerated biscuit dough")
   end
   test "complex real case 2" do
-    assert_equal "overripe bananas", IngredientNormalizer.normalize("2 ⅓ cups mashed overripe bananas")
+    assert_equal "bananas", IngredientNormalizer.normalize("2 ⅓ cups mashed overripe bananas")
+  end
+
+  test "complex real case 3" do
+    assert_equal "apple", IngredientNormalizer.normalize("1 apple - peeled, cored, and chopped")
+  end
+
+  # Additional transformations
+  test "drops descriptors and temperature info" do
+    assert_equal "milk", IngredientNormalizer.normalize("2 ¾ cups warm milk (110 degrees F/45 degrees C)")
+  end
+
+  test "keeps only the first core ingredient when joined by and" do
+    assert_equal "salt", IngredientNormalizer.normalize("salt and freshly ground black pepper")
+  end
+
+  test "removes preparation descriptors and trailing form words" do
+    assert_equal "basil", IngredientNormalizer.normalize("fresh basil leaves")
+  end
+
+  test "strips adjectives down to the core protein" do
+    assert_equal "chicken", IngredientNormalizer.normalize("2 boneless skinless chicken breasts")
   end
 end

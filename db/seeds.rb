@@ -29,6 +29,11 @@ ActiveRecord::Base.transaction do
     puts "Parsing recipe #{idx + 1}: #{r["title"]}"
     (r["ingredients"] || []).each do |ing|
       normalized_ing = IngredientNormalizer.normalize(ing)
+      if normalized_ing.blank?
+        puts "  Skipping blank ingredient: '#{ing}'"
+        next
+      end
+
       ingredient = Ingredient.find_or_create_by!(name: normalized_ing)
       RecipeIngredient.find_or_create_by!(recipe:, ingredient:)
     end

@@ -73,6 +73,7 @@ See the challenge description [here](Task.md).
     - Brainstorming ideas: task approach, framework comparisons, etc.
     - Code explanations.
     - Minor code tweaks.
+    - Algorithm for ingredient normalisation crafting.
     - README refinement.
 - **OpenAI Codex (VS code)**
     - Generating small code snippets based on feature ideas, later reviewed and adapted.
