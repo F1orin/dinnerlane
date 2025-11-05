@@ -3,7 +3,7 @@
   <section class="mb-5">
     <div class="card">
       <div class="card-body">
-        <p class="card-text">Pick the ingredients you already have at home to see 
+        <p class="card-text">Pick the ingredients you have at home to see 
           the most relevant recipes you can cook right away.</p>
         <%= form_with url: recipes_path,
                       method: :get,
@@ -60,7 +60,8 @@
   <!-- Recipes Section -->
   <section>
     <% if @full_recipes.present? %>
-      <h4>Recipes with all selected ingredients</h4>
+      <h4>Perfect matches ✨</h4>
+      <p class="text-muted">These recipes use all your selected ingredients.</p>
       
       <div class="d-flex mt-4">
         <%== pagy_bootstrap_nav(@full_pagy) if @full_pagy.pages > 1 %>
@@ -75,14 +76,16 @@
       </div>
 
     <% elsif @random_recipes.blank? %>
-      <p><em>No recipes contain all the selected ingredients</em></p>
+      <p class="text-muted"><em>No recipes match all your selected ingredients. Try removing some or browse the suggestions below.</em></p>
     <% end %>
 
     <% if @partial_recipes.present? %>
-      <div class="mt-5">
-        <h4>Recipes with some of the selected ingredients</h4>
+      <div class="mt-5 mb-4">
+        <h4>Partial matches 🍳</h4>
+        <p class="text-muted">These recipes use some of your ingredients.</p>
       </div>
-      <div class="row row-cols-1 row-cols-md-4 g-4 my-2">
+
+      <div class="row row-cols-1 row-cols-md-4 g-4 mb-4">
         <% @partial_recipes.each do |recipe| %>
           <div class="col">
             <%= render partial: "recipe", locals: { recipe: recipe, show_match_count: true } %>
@@ -92,9 +95,9 @@
     <% end %>
 
     <% if @random_recipes.present? %>
-      <h4>Recipes for inspiration</h4>
-      <p>Not sure what to cook? Here are some random recipes.</p>
-      <p>Refresh the page to see other random recipes. Or scroll through the pages.</p>
+      <h4>Recipes for inspiration 🎨</h4>
+      <p class="text-muted">Not sure what to cook? Here are some random recipes to spark your creativity.</p>
+      <p class="text-muted small">💡 Tip: Reload this page for a fresh selection, or use the page numbers below to explore more.</p>
 
       <% if (nav = pagy_bootstrap_nav(@random_pagy)) %>
         <div class="d-flex mt-3"><%== nav %></div>
