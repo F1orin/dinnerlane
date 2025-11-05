@@ -1,0 +1,7 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+ingredient_one:
+  name: all-purpose flour
+
+ingredient_two:
+  name: biscuit dough

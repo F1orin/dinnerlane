@@ -1,94 +1,210 @@
-# Problem statement
+# README
 
-### _It's dinner time!_ Create an application that helps users find the most relevant recipes that they can prepare with the ingredients that they have at home
+See the challenge description [here](Task.md).
 
-## Objective
+## 💡 Ideation
 
-Deliver a prototype web application to answer the above problem statement.
+### User Stories
 
-__✅ Must have's__
+- As a home cook, I want to select ingredients I already have at home so that I can discover recipes I can prepare with them.
+- As a home cook, I want to view recipes tailored to those selected ingredients so that I can plan meals using what’s available in my kitchen.
+- As a home cook, I want smart ingredient suggestions as I type so that I can add items quickly and avoid spelling mistakes.
 
-- A back-end with Ruby on Rails (If you don't know Ruby on Rails, refer to the FAQ)
-- A SQL-compliant relational database
-- A well-thought user experience
+### Future Enhancements
 
-__🚫 Don'ts__
+- User accounts to store available ingredient lists.
+- Mark recipes as favourites to quickly access the ones my household enjoys most.
+- Add images to recipes to make them more visually appealing (consider AI-generated images based on cooking instructions).
+- Separate core and supplementary ingredients (e.g. we always have water, usually have oil, sugar; users should select the core ingredients they actually have, such as meat or vegetables).
 
-- Excessive effort in styling
-- Features which don't directly answer the above statement
-- Over-engineer your prototype
+## 🧑‍💻 Implementation
 
-## Deliverable
+### Tech Stack
 
-- The codebase should be pushed on the current GitHub private repository.
-- 2 or 3 user stories that address the statement in your repo's `README.md`.
-- The application accessible online (a personal server, fly.io or something else).
-- Submission of the above via [this form](https://forms.gle/siH7Rezuq2V1mUJGA).
-- If you're on Mac, make sure your browser has [permission to share the screen](https://support.apple.com/en-al/guide/mac-help/mchld6aa7d23/mac).
+- **App**
+    - Ruby 3.4.7 with Rails 8.1.1
+    - Active Record with SQLite
+    - Puma web server
+    - Pagination: Pagy with Bootstrap extra
+    - Bootstrap (via CDN) for styling
+- **Development Environment**
+    - VS Code Dev Containers
+    - DBeaver for database inspection
+- **Deployment**
+    - Docker with Docker Hub registry
+    - DigitalOcean droplet with Ubuntu 24.04 (LTS)
+    - Kamal deploy configuration
 
+### Development Process
 
-## Data
+- Read the assignment carefully several times to ensure full understanding.  
+- Created a rough plan outlining the desired result, features, and technologies to use.  
+- Completed the Ruby on Rails tutorial (store app).  
+- Worked on ingredient import functionality.  
+- Developed ingredient normalisation logic using Test-Driven Development (TDD).
+- Created separate pages for ingredient selection and recipe display.  
+- Initially worked on a smaller dataset, then decided to load full data and optimised the normaliser to improve performance.  
+- Added pagination.  
+- Moved search functionality to the recipes page for better user experience.  
+- Refactored recipe display layout.  
+- Added more fields (initially opted for a simple version without ratings, cooking time, etc.).  
+- Integrated Bootstrap for an improved interface.  
+- Deployed to DigitalOcean.  
+- Developed a test suite to validate key features.
+- Wrote README (notes taken throughout development).  
+- Conducted final testing before submission.
 
-Please start from the following dataset to perform the assignment:
-[english-language recipes](https://pennylane-interviewing-assets-20220328.s3.eu-west-1.amazonaws.com/recipes-en.json.gz) scraped from www.allrecipes.com with [recipe-scrapers](https://github.com/hhursev/recipe-scrapers)
+## ⚖️ Trade-offs
+- **Stack:** Python/Django vs. Ruby on Rails. Chose Ruby as it aligns with the assignment and company’s tech stack.  
+- **Database:** SQLite vs. MySQL vs. PostgreSQL. Selected SQLite for its simplicity and lightweight setup.  
+- **Pagination:** Pagy, Kaminari, will_paginate. Pagy was chosen for its popularity and ease of setup.  
+- **CSS framework:** Bootstrap vs. Tailwind. Bootstrap was selected for quick, out-of-the-box styling.  
+- **Testing:** Automated vs. Manual. Opted for manual testing given the project’s simplicity.  
+- **Ingredient handling:** Normalisation vs. full-text search. Chose normalisation for better runtime app performance, although the dataset’s inconsistency made this a challenging choice.
 
-Download it with this command if the above link doesn't work:
-```sh textWrap
-wget https://pennylane-interviewing-assets-20220328.s3.eu-west-1.amazonaws.com/recipes-en.json.gz && gzip -dc recipes-en.json.gz > recipes-en.json
+## 🤖 AI Usage
+
+### Tools
+
+- **ChatGPT**
+    - Brainstorming ideas: task approach, framework comparisons, etc.
+    - Code explanations.
+    - Minor code tweaks.
+    - Algorithm for ingredient normalisation crafting.
+    - README refinement.
+- **OpenAI Codex (VS code)**
+    - Generating small code snippets based on feature ideas, later reviewed and adapted.
+- **GitHub Copilot (VS code)**
+    - Smart autocompletion (sometimes helpful, occasionally misleading).
+    - Assisted with Bootstrap integration.  
+    - Helped troubleshoot Kamal deployment errors.
+
+### Validation and refinement of AI-generated code
+
+- Disabled agent mode to reduce unnecessary noise.  
+- Requested step-by-step instructions for clarity.  
+- Asked AI to highlight changes via comments for easier review.  
+- Cross-checked unclear explanations against official documentation.  
+- Copied and adapted code snippets in small steps, ensuring the app remained functional throughout.
+
+## ⚙️ Running the App
+
+### Configuration
+
+Rails credentials handle sensitive data. For production, set:
+
+```bash
+RAILS_MASTER_KEY=<value from config/master.key>
 ```
 
-## FAQ
+### Database setup
 
-<details>
-<summary><i>I'm a back-end developer or don't know React, what do I do?</i></summary>
+#### Development
 
-Just make the simplest UI, style isn't important and server rendered HTML pages will do!
-</details>
+```bash
+# Install dependencies
+bundle install
 
-<details>
-<summary><i>Can I have a time extension for the test?</i></summary>
+# Setup database (create, migrate, seed)
+bin/setup
 
-No worries, we know that unforeseen events happen, simply reach out to the recruiter you've been
-talking with to discuss this.
-</details>
+# Or manually:
+bin/rails db:prepare
+bin/rails db:seed
+```
 
-<details>
-<summary><i>Can I transform the dataset before seeding it in the DB</i></summary>
+The seed data is loaded from `db/seed_data/recipes-en.json`.
 
-Absolutely, feel free to post-process the dataset as needed to fit your needs.
-</details>
+Smaller datasets also available for testing: `recipes-10.json` and `recipes-100.json`.
 
-<details>
-<summary><i>Should I rather implement option X or option Y</i></summary>
+#### Production
 
-That decision is up to you and part of the challenge. Please document your choice
-to be able to explain your reflexion and choice to your interviewer for the
-challenge debrief.
-</details>
+The database is automatically prepared on first run via the Docker entrypoint script.
 
-<details>
-<summary><i>I tried to make it available online but can't make it work</i></summary>
+### How to run the test suite
 
-Don't overinvest time (or money) on this if you really can't figure it out and we'll
-assess over your local version. Please make sure everything is working smoothly
-locally before your debrief interview.
-</details>
+```bash
+# Run all tests
+bin/rails test
 
-<details>
-<summary><i>I don't know <b>Ruby on Rails</b></i></summary>
+# Run system tests
+bin/rails test:system
 
-That probably means you're applying for a managerial position, so it's fine to
-pick another language of your choice to perform this task.
-</details>
+# Prepare test database
+bin/rails db:test:prepare
+```
 
-<details>
-<summary><i>Can I use AI tools?</b></i></summary>
+Testing tools:
+- Minitest (Rails default)
+- Capybara with Selenium WebDriver for system tests
+- GitHub Actions CI runs tests automatically on push
 
-You are free to use AI tools to assist you in completing this case study. To maintain transparency, please document which AI tools you used during the assignment.
+### Code quality tools
 
-For each tool, briefly explain:
-- The main tasks or problems for which you used it.
-- How you validated and refined any AI-generated code.
+```bash
+# Run RuboCop (style checking)
+bundle exec rubocop
 
-Note: While AI can be a valuable assistant, make sure you fully understand the code you submit and can explain your technical decisions. We expect candidates to use AI as a supportive tool rather than having it generate the complete solution. AI should supplement your coding process, not replace your critical thinking and hands-on development work.
-</details>
+# Run Brakeman (security analysis)
+bundle exec brakeman
+
+# Run bundler-audit (check for vulnerable gems)
+bundle exec bundler-audit
+```
+
+### Services Overview
+
+- **Web server**: Puma (configured in `config/puma.rb`)
+- **Job processing**: Solid Queue (runs in-process via `SOLID_QUEUE_IN_PUMA=true`)
+- **Cache**: SQLite-backed (see `config/database.yml` cache section)
+
+### Running locally
+
+```bash
+# Start the server
+bin/rails server
+
+# Access at http://localhost:3000
+# Health check: http://localhost:3000/up
+```
+
+### Deployment
+
+This application uses Kamal for containerized deployment to DigitalOcean:
+
+```bash
+# First-time setup
+#  Add secrets to .kamal/secrets:
+#    KAMAL_REGISTRY_PASSWORD=<docker-hub-token>
+#    RAILS_MASTER_KEY=<value-from-config/master.key>
+
+# Deploy
+kamal deploy
+
+# Other useful commands
+kamal app logs -f                   # Tail logs
+kamal app exec 'bin/rails db:seed'  # Populate the database
+kamal redeploy                      # Redeploy latest image
+```
+
+Swap space increase may be required on smaller production servers to seed the database:
+
+```bash
+# SSH into server
+ssh root@<server_ip>
+
+# Check current swap
+free -h
+
+# Create 2GB swap file
+sudo fallocate -l 2G /swapfile
+sudo chmod 600 /swapfile
+sudo mkswap /swapfile
+sudo swapon /swapfile
+
+# Make it permanent
+echo '/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab
+
+# Verify
+free -h
+```
