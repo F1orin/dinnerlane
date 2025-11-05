@@ -14,11 +14,11 @@ class RecipeFilteringTest < ActionDispatch::IntegrationTest
     assert_includes session[:selected_ingredients], ingredient.name
 
     # Verify filtering happens by checking rendered sections/messages
-    full_header_present     = css_select("h4").any? { |h| h.text == "Recipes with all selected ingredients" }
-    partial_header_present  = css_select("h4").any? { |h| h.text == "Recipes with some of the selected ingredients" }
-    no_full_msg_present     = response.body.include?("No recipes contain all the selected ingredients")
+    full_header_present     = css_select("h4").any? { |h| h.text == "Perfect matches ✨" }
+    partial_header_present  = css_select("h4").any? { |h| h.text == "Partial matches 🍳" }
+    no_full_msg_present     = response.body.include?("No recipes match all your selected ingredients. Try removing some or browse the suggestions below.")
     assert full_header_present || partial_header_present || no_full_msg_present,
-           "Expected full/partial recipes section or 'No recipes contain...' message"
+           "Expected full/partial recipes section or 'No recipes match...' message"
 
     # Remove ingredient
     delete selected_ingredient_recipes_path, params: { name: ingredient.name }

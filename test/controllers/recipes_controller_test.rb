@@ -4,7 +4,7 @@ class RecipesControllerTest < ActionDispatch::IntegrationTest
   test "should get index without ingredients" do
     get recipes_path
     assert_response :success
-    assert_select "h4", text: "Recipes for inspiration"
+    assert_select "h4", text: "Recipes for inspiration 🎨"
     assert_select ".card-title", minimum: 1
   end
 
@@ -40,8 +40,8 @@ class RecipesControllerTest < ActionDispatch::IntegrationTest
     assert_select ".badge", text: /#{Regexp.escape(ingredient2.name)}/
 
     # At least one of the result sections should be present
-    full_header_present = css_select("h4").any? { |h| h.text == "Recipes with all selected ingredients" }
-    partial_header_present = css_select("h4").any? { |h| h.text == "Recipes with some of the selected ingredients" }
+    full_header_present = css_select("h4").any? { |h| h.text == "Perfect matches ✨" }
+    partial_header_present = css_select("h4").any? { |h| h.text == "Partial matches 🍳" }
     assert full_header_present || partial_header_present, "Expected full or partial recipes section to be present"
   end
 
@@ -76,7 +76,7 @@ class RecipesControllerTest < ActionDispatch::IntegrationTest
     get recipes_path, params: { q: common.name }
     assert_response :success
 
-    assert_select "h4", text: "Recipes with all selected ingredients"
+    assert_select "h4", text: "Perfect matches ✨"
     assert_select 'nav.pagy-bootstrap.nav[aria-label="Pages"]'
   end
 end

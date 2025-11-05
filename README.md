@@ -54,9 +54,6 @@ See the challenge description [here](Task.md).
 - Wrote README (notes taken throughout development).  
 - Conducted final testing before submission.
 
-## ⚠️ Known Issues
-- The ingredients list is not fully normalised. The normalisation algorithm requires further improvement to ensure that all ingredients are parsed into consistent entities.
-
 ## ⚖️ Trade-offs
 - **Stack:** Python/Django vs. Ruby on Rails. Chose Ruby as it aligns with the assignment and company’s tech stack.  
 - **Database:** SQLite vs. MySQL vs. PostgreSQL. Selected SQLite for its simplicity and lightweight setup.  
