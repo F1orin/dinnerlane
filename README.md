@@ -1,25 +1,21 @@
 # README
 
-See the challenge description [here](Task.md).
+## Overview
 
-## 💡 Ideation
+Dinnerlane is a Rails 8 prototype that answers the “what can I cook with what I have?” question. The app ingests the supplied AllRecipes dataset (scraped from www.allrecipes.com) into normalized `recipes`, `ingredients`, and `recipe_ingredients` tables, then lets people type pantry items with an autocomplete search. Selected ingredients are stored in session state, and the UI splits the results into perfect matches (recipes that include every chosen ingredient), partial matches ranked by overlap count, and a paginated stream of random inspirations when nothing fits yet. Each recipe card exposes ratings, timings, categories, and the full ingredient list in a modal so users can decide quickly without leaving the page.
 
-### User Stories
+## Screenshots
 
-- As a home cook, I want to select ingredients I already have at home so that I can discover recipes I can prepare with them.
-- As a home cook, I want to view recipes tailored to those selected ingredients so that I can plan meals using what’s available in my kitchen.
-- As a home cook, I want smart ingredient suggestions as I type so that I can add items quickly and avoid spelling mistakes.
+#### Ingredient search flow
+<img src="screenshots/img-1.png" alt="Ingredient search flow" width="75%">
 
-### Future Enhancements
+#### Recipe matches view
+<img src="screenshots/img-2.png" alt="Recipe matches view" width="75%">
 
-- User accounts to store available ingredient lists.
-- Mark recipes as favourites to quickly access the ones my household enjoys most.
-- Add images to recipes to make them more visually appealing (consider AI-generated images based on cooking instructions).
-- Separate core and supplementary ingredients (e.g. we always have water, usually have oil, sugar; users should select the core ingredients they actually have, such as meat or vegetables).
+#### Recipe detail modal
+<img src="screenshots/img-3.png" alt="Recipe detail modal" width="75%">
 
-## 🧑‍💻 Implementation
-
-### Tech Stack
+## Tech Stack
 
 - **App**
     - Ruby 3.4.7 with Rails 8.1.1
@@ -35,59 +31,7 @@ See the challenge description [here](Task.md).
     - DigitalOcean droplet with Ubuntu 24.04 (LTS)
     - Kamal deploy configuration
 
-### Development Process
-
-- Read the assignment carefully several times to ensure full understanding.  
-- Created a rough plan outlining the desired result, features, and technologies to use.  
-- Completed the Ruby on Rails tutorial (store app).  
-- Worked on ingredient import functionality.  
-- Developed ingredient normalisation logic using Test-Driven Development (TDD).
-- Created separate pages for ingredient selection and recipe display.  
-- Initially worked on a smaller dataset, then decided to load full data and optimised the normaliser to improve performance.  
-- Added pagination.  
-- Moved search functionality to the recipes page for better user experience.  
-- Refactored recipe display layout.  
-- Added more fields (initially opted for a simple version without ratings, cooking time, etc.).  
-- Integrated Bootstrap for an improved interface.  
-- Deployed to DigitalOcean.  
-- Developed a test suite to validate key features.
-- Wrote README (notes taken throughout development).  
-- Conducted final testing before submission.
-
-## ⚖️ Trade-offs
-- **Stack:** Python/Django vs. Ruby on Rails. Chose Ruby as it aligns with the assignment and company’s tech stack.  
-- **Database:** SQLite vs. MySQL vs. PostgreSQL. Selected SQLite for its simplicity and lightweight setup.  
-- **Pagination:** Pagy, Kaminari, will_paginate. Pagy was chosen for its popularity and ease of setup.  
-- **CSS framework:** Bootstrap vs. Tailwind. Bootstrap was selected for quick, out-of-the-box styling.  
-- **Testing:** Automated vs. Manual. Opted for manual testing given the project’s simplicity.  
-- **Ingredient handling:** Normalisation vs. full-text search. Chose normalisation for better runtime app performance, although the dataset’s inconsistency made this a challenging choice.
-
-## 🤖 AI Usage
-
-### Tools
-
-- **ChatGPT**
-    - Brainstorming ideas: task approach, framework comparisons, etc.
-    - Code explanations.
-    - Minor code tweaks.
-    - Algorithm for ingredient normalisation crafting.
-    - README refinement.
-- **OpenAI Codex (VS code)**
-    - Generating small code snippets based on feature ideas, later reviewed and adapted.
-- **GitHub Copilot (VS code)**
-    - Smart autocompletion (sometimes helpful, occasionally misleading).
-    - Assisted with Bootstrap integration.  
-    - Helped troubleshoot Kamal deployment errors.
-
-### Validation and refinement of AI-generated code
-
-- Disabled agent mode to reduce unnecessary noise.  
-- Requested step-by-step instructions for clarity.  
-- Asked AI to highlight changes via comments for easier review.  
-- Cross-checked unclear explanations against official documentation.  
-- Copied and adapted code snippets in small steps, ensuring the app remained functional throughout.
-
-## ⚙️ Running the App
+## Running the App
 
 ### Configuration
 
