@@ -2,7 +2,7 @@
 
 ## Overview
 
-Dinnerlane is a Rails 8 prototype that answers the “what can I cook with what I have?” question. The app ingests the supplied AllRecipes dataset (scraped from www.allrecipes.com) into normalized `recipes`, `ingredients`, and `recipe_ingredients` tables, then lets people type pantry items with an autocomplete search. Selected ingredients are stored in session state, and the UI splits the results into perfect matches (recipes that include every chosen ingredient), partial matches ranked by overlap count, and a paginated stream of random inspirations when nothing fits yet. Each recipe card exposes ratings, timings, categories, and the full ingredient list in a modal so users can decide quickly without leaving the page.
+Dinnerlane is an app that answers the “what can I cook with what I have?” question. The app ingests the supplied AllRecipes dataset (scraped from www.allrecipes.com) into normalized `recipes`, `ingredients`, and `recipe_ingredients` tables, then lets people type pantry items with an autocomplete search. Selected ingredients are stored in session state, and the UI splits the results into perfect matches (recipes that include every chosen ingredient), partial matches ranked by overlap count, and a paginated stream of random inspirations when nothing fits yet. Each recipe card exposes ratings, timings, categories, and the full ingredient list in a modal so users can decide quickly without leaving the page.
 
 ## Screenshots
 
